@@ -36,3 +36,16 @@ where not exists(
   where b.event_id = e.id
 )
 order by e.id asc;
+
+-- Query 3
+-- Available tech events: every events(id,title,available_seats, price) with tech as catagory, one or more available seats, date after '2027-02-01 09:00:00+06' cutoff.
+-- where clause to find relevent events, order by first event date then events ID in ascending order.
+
+select
+  e.id as event_id,
+  e.title,
+  e.available_seats,
+  e.price
+from events e
+where (e.category='tech') and (e.available_seats>=1) and (e.date>='2027-02-01 09:00:00+06')
+order by e.date asc, e.id asc;
