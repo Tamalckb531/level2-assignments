@@ -20,3 +20,19 @@ inner join events e
 inner join users u
   on b.attendee_id = u.id
 order by b.id asc;
+
+-- Query 2
+-- Events with no booking history: every events(id,title,category) without booking history where events with only cancelled bookings still has booking history.
+-- not exists subquery for each bookings boolean check, order by events ID from lowest to highest.
+
+select 
+  e.id as event_id,
+  e.title,
+  e.category
+from events e
+where not exists(
+  select 1
+  from bookings b
+  where b.event_id = e.id
+)
+order by e.id asc;
