@@ -1,1 +1,3 @@
---init
+-- EventHive Database Design · queries.sql
+-- Database: PostgreSQL
+-- Tables used: Users, Events, Bookings
