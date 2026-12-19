@@ -49,3 +49,21 @@ select
 from events e
 where (e.category='tech') and (e.available_seats>=1) and (e.date>='2027-02-01 09:00:00+06')
 order by e.date asc, e.id asc;
+
+-- Query 4
+-- Ticket sales and revenue: inner join between events and bookings with aggregation operation.
+-- having to apply constrains for aggregation, group by to create bucket of event_id's.
+
+select  
+  e.id as event_id,
+  e.title,
+  count(b.id) as confirmed_bookings,
+  sum(b.tickets_booked) as tickets_sold,
+  sum(b.total_price) as revenue
+from events e
+inner join bookings b 
+  on b.event_id = e.id
+where b.status='confirmed' 
+group by e.id, e.title
+having count(b.id) > 2
+order by revenue desc, e.id asc;
